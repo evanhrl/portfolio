@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evan Harel — Développeur web front-end</title>
+  <meta name="description" content="Portfolio d'Evan Harel, étudiant en BUT MMI 3e année et développeur web front-end. Un portfolio qui se visite comme on inspecte une page web.">
+  <meta name="theme-color" content="#F7F7F8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Active les animations JS et réapplique la couleur choisie à la pipette, avant l'affichage */
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      root.classList.add('js');
+      try {
+        var t = JSON.parse(localStorage.getItem('eh-accent') || 'null');
+        var ok = function (v) { return typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v); };
+        if (t && ok(t.accent) && ok(t.fonce) && ok(t.clair)) {
+          root.style.setProperty('--accent', t.accent);
+          root.style.setProperty('--accent-fonce', t.fonce);
+          root.style.setProperty('--accent-clair', t.clair);
+        }
+      } catch (e) { /* stockage indisponible */ }
+    })();
+  </script>
+  <script src="js/inspector.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+  <script src="js/film.js" defer></script>
+  <script src="js/picker.js" defer></script>
+  <script src="js/skills.js" defer></script>
+  <script src="js/console.js" defer></script>
+</head>
+<body>
+  <!-- Tu lis le code source ? On devrait travailler ensemble : evan.harel2306@gmail.com -->
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header wrap" id="top">
+    <a class="logo" href="#top" aria-label="Evan Harel, haut de page">&lt;<span>EH</span> /&gt;</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#a-propos">&lt;à-propos&gt;</a>
+      <a href="#projets">&lt;projets&gt;</a>
+      <a href="#competences">&lt;compétences&gt;</a>
+      <a href="#contact">&lt;contact&gt;</a>
+      <button type="button" class="inspect-toggle" aria-pressed="true">Mode inspecteur : <span class="inspect-state">ON</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- =====================================================
+         ACCUEIL — le nom se met en forme propriété par propriété
+         ===================================================== -->
+    <section id="accueil" class="hero wrap" data-sel="section#accueil" data-crumb="h1.nom" aria-label="Accueil">
+      <div class="hero-text">
+        <p class="code-comment">&lt;!-- développeur web front-end · BUT MMI 3e année --&gt;</p>
+
+        <div class="name-box">
+          <span class="name-tag" aria-hidden="true"><b>h1</b><i>.nom</i> | <span id="name-count">styles appliqués : 5/5</span></span>
+          <h1 class="nom" id="nom">Evan Harel</h1>
+        </div>
+
+        <p class="lead">Je code des sites qu'on a envie d'inspecter. Celui-ci en est un&nbsp;: coche, décoche, survole, scrolle.</p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#projets" data-i="a.btn-primary">Voir les projets</a>
+          <a class="btn btn-secondary" href="cv.pdf" download data-i="a.btn-secondary">Télécharger mon CV</a>
+        </div>
+      </div>
+
+      <aside class="devtools styles-panel" aria-label="Panneau Styles : active ou retire le CSS du nom">
+        <div class="devtools-tabs" aria-hidden="true">
+          <span>Elements</span><span class="is-active">Styles</span><span>Computed</span>
+        </div>
+        <div class="styles-body">
+          <p class="css-rule"><b>h1</b><i>.nom</i> {</p>
+          <ul class="props">
+            <li><label><input type="checkbox" data-prop="ff" checked><span><b>font-family</b>: Inter;</span></label></li>
+            <li><label><input type="checkbox" data-prop="fs" checked><span><b>font-size</b>: 120px;</span></label></li>
+            <li><label><input type="checkbox" data-prop="fw" checked><span><b>font-weight</b>: 900;</span></label></li>
+            <li><label><input type="checkbox" data-prop="ls" checked><span><b>letter-spacing</b>: -0.05em;</span></label></li>
+            <li><label><input type="checkbox" data-prop="col" checked><span><b>color</b>: <span class="color-dot" aria-hidden="true"></span><span id="col-val">#1765CC</span>;</span></label></li>
+          </ul>
+          <p class="css-rule">}</p>
+          <div class="panel-foot">
+            <span>Décoche une propriété pour la retirer.</span>
+            <button type="button" class="replay">↻ rejouer</button>
+          </div>
+        </div>
+      </aside>
+
+      <a class="scroll-cue" href="#a-propos"><span aria-hidden="true">↓</span> scrolle pour continuer l'inspection</a>
+    </section>
+
+    <!-- =====================================================
+         PRÉSENTATION — photo au centre du box model (vue 3D) + pipette
+         ===================================================== -->
+    <section id="a-propos" class="section about wrap" data-sel="section#a-propos" data-crumb="figure.box-model">
+      <div class="section-head">
+        <p class="sec-tag"><span class="sel">section#a-propos</span><span class="dims"></span></p>
+        <h2>Présentation</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="photo-col">
+          <div class="stage3d">
+            <figure class="layers" id="layers" data-flat="true" aria-label="Ma photo au centre de mon box model">
+              <div class="lay lay-margin"><span class="lay-label">margin · communication</span>
+                <div class="lay lay-border"><span class="lay-label">border · HTML / CSS / JS</span>
+                  <div class="lay lay-padding"><span class="lay-label">padding · rigueur &amp; curiosité</span>
+                    <div class="lay lay-content" id="photo-frame">
+                      <!-- TODO : remplace img/evan.png par ta photo détourée (PNG à fond transparent, format portrait 800 × 1000 px), en gardant le même nom -->
+                      <img id="photo" src="img/evan.png" alt="Portrait d'Evan Harel" width="800" height="1000">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <p class="layers-hint" aria-hidden="true">// vue 3D des calques · ils s'aplatissent quand tu scrolles</p>
+        </div>
+
+        <div class="about-text">
+          <!-- TODO : adapte ce texte à ta façon de parler -->
+          <p class="about-lead reveal">Étudiant en 3e année de BUT MMI, je me spécialise en <strong>développement web front-end</strong>&nbsp;: des interfaces propres, accessibles et animées avec soin.</p>
+          <p class="reveal" style="--d:.08s">Avant d'en arriver là, je suis passé par la vidéo et le motion design&nbsp;: un film noir en 1re année, une vidéo pour un vrai client en équipe de six. J'en garde le sens du rythme et du détail visuel.</p>
+
+          <dl class="facts reveal" style="--d:.14s" data-i="dl.facts">
+            <div><dt>formation</dt><dd>BUT MMI · 3e année</dd></div>
+            <div><dt>avant</dt><dd>Bac STI2D, spécialité ITEC</dd></div>
+            <div><dt>priorité</dt><dd>Développement web front-end</dd></div>
+            <div><dt>en plus</dt><dd>Communication, vidéo, motion design</dd></div>
+            <div class="facts-wide"><dt>stage recherché</dt><dd>12 à 16 semaines, à partir de février 2027 · Rouen / Eure</dd></div>
+          </dl>
+
+          <div class="devtools picker reveal" style="--d:.2s" id="picker">
+            <div class="picker-head">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l4 4"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L17 9l-3-3z"/><path d="M15 8l-9 9-1 3 3-1 9-9"/></svg>
+              <p><strong>Pipette</strong> — survole ma photo et clique pour emprunter une couleur&nbsp;: elle devient la couleur de tout le site.</p>
+            </div>
+            <div class="picker-current">
+              <span class="swatch-big" id="swatch-current" aria-hidden="true"></span>
+              <code id="accent-code">--accent: #1765CC;</code>
+              <button type="button" class="replay" id="accent-reset">↺ couleur d'origine</button>
+            </div>
+            <p class="picker-label" id="palette-label">Palette extraite de la photo</p>
+            <div class="swatches" id="swatches" role="group" aria-labelledby="palette-label"></div>
+            <p class="picker-status" id="picker-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PROJETS — défilement horizontal façon onglet Performance
+         ===================================================== -->
+    <section id="projets" class="section film" data-sel="section#projets" data-crumb="article.frame-00">
+      <div class="film-sticky" id="film-sticky">
+        <div class="wrap film-head">
+          <div class="section-head">
+            <p class="sec-tag"><span class="sel">section#projets</span><span class="dims"></span></p>
+            <h2>Projets</h2>
+          </div>
+          <div class="perf-meta" aria-hidden="true">
+            <span class="rec"><i></i>Performance · enregistrement</span>
+            <span class="film-count" id="film-count">frame 1 / 3</span>
+          </div>
+        </div>
+
+        <div class="film-viewport" id="film-viewport">
+          <div class="film-ruler" id="film-ruler" aria-hidden="true"></div>
+          <ol class="film-track" id="film-track">
+
+            <li class="frame frame-featured" id="projet-00" data-i="article.frame-00">
+              <a class="frame-card" href="projet.html">
+                <div class="frame-bar"><span>frame 00</span><span>tu es dedans</span></div>
+                <div class="cover cover-site" aria-hidden="true">
+                  <span class="cs-bar">&lt;EH /&gt; <em>mode inspecteur : ON</em></span>
+                  <span class="cs-name"></span>
+                  <span class="cs-line"></span>
+                  <span class="cs-blocks"><i></i><i></i><i></i></span>
+                </div>
+                <div class="frame-body">
+                  <p class="meta">#00 · Web</p>
+                  <h3 class="frame-title">Ce portfolio</h3>
+                  <p class="frame-desc">Le site que tu es en train de visiter&nbsp;: son idée, son design et son code, sans framework.</p>
+                  <p class="tags">html · css · js</p>
+                  <p class="cta">Voir comment je l'ai fait →</p>
+                </div>
+              </a>
+            </li>
+
+            <li class="frame" id="projet-01" data-i="article.frame-01">
+              <a class="frame-card" href="matchigo.html">
+                <div class="frame-bar"><span>frame 01</span><span>web · en ligne</span></div>
+                <div class="cover cover-match" aria-hidden="true">
+                  <svg viewBox="0 0 320 200">
+                    <rect class="pitch" x="0" y="0" width="320" height="200"/>
+                    <g class="lines">
+                      <rect x="18" y="18" width="284" height="164"/>
+                      <line x1="160" y1="18" x2="160" y2="182"/>
+                      <circle cx="160" cy="100" r="26"/>
+                      <rect x="18" y="62" width="40" height="76"/>
+                      <rect x="262" y="62" width="40" height="76"/>
+                      <rect x="18" y="82" width="14" height="36"/>
+                      <rect x="288" y="82" width="14" height="36"/>
+                    </g>
+                    <circle class="ball" cx="160" cy="100" r="5"/>
+                  </svg>
+                  <!-- Trois écrans de l'application, posés sur le terrain -->
+                  <span class="match-phones">
+                    <img src="img/matchigo/plateau-programme-mini.jpg" alt="" width="300" height="448" loading="lazy" decoding="async">
+                    <img src="img/matchigo/accueil-mini.jpg" alt="" width="300" height="448" loading="lazy" decoding="async">
+                    <img src="img/matchigo/tournoi-classement-mini.jpg" alt="" width="300" height="448" loading="lazy" decoding="async">
+                  </span>
+                </div>
+                <div class="frame-body">
+                  <p class="meta">#01 · Web</p>
+                  <h3 class="frame-title">Matchigo</h3>
+                  <p class="frame-desc">L'application du club de foot FA Roumois&nbsp;: plateaux et tournois organisés automatiquement, équipes, joueurs et calendrier. Le club l'utilise.</p>
+                  <p class="tags">react · supabase · render</p>
+                  <p class="cta">Voir le projet →</p>
+                </div>
+              </a>
+            </li>
+
+            <li class="frame frame-soon" id="projet-02" data-i="article.frame-02">
+              <article class="frame-card">
+                <div class="frame-bar"><span>frame 02</span><span>en construction</span></div>
+                <div class="cover cover-soon" aria-hidden="true">
+                  <span class="soon-code">&lt;projet <em>status</em>=<b>"bientôt"</b> /&gt;</span>
+                  <span class="soon-bar"><i></i></span>
+                  <span class="soon-label">chargement des prochains projets…</span>
+                </div>
+                <div class="frame-body">
+                  <p class="meta">#02 · À venir</p>
+                  <h3 class="frame-title">La suite arrive</h3>
+                  <p class="frame-desc">Ce portfolio est encore en construction. D'autres projets, en développement web comme en communication, vont bientôt s'ajouter ici.</p>
+                  <p class="tags">bientôt en ligne</p>
+                </div>
+              </article>
+            </li>
+          </ol>
+          <div class="playhead" id="playhead" aria-hidden="true"><span id="playhead-time">0 ms</span></div>
+        </div>
+
+        <p class="film-hint wrap" aria-hidden="true">// continue de descendre : les projets défilent sur le côté</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         COMPÉTENCES — tableau filtrable, dans le style des outils du navigateur
+         ===================================================== -->
+    <section id="competences" class="section wrap" data-sel="section#competences" data-crumb="table.competences">
+      <div class="section-head">
+        <p class="sec-tag"><span class="sel">section#competences</span><span class="dims"></span></p>
+        <h2>Compétences</h2>
+        <p class="section-intro">Les langages et logiciels que j'utilise, classés par domaine. Clique sur un projet pour voir où je m'en suis servi.</p>
+      </div>
+
+      <div class="devtools skills reveal">
+        <div class="skills-bar">
+          <div class="skills-tabs" role="group" aria-label="Filtrer par domaine">
+            <button type="button" data-cat="all" aria-pressed="true">Tout <span class="n">20</span></button>
+            <button type="button" data-cat="dev" aria-pressed="false"><i class="dot dot-dev" aria-hidden="true"></i>Développement <span class="n">11</span></button>
+            <button type="button" data-cat="design" aria-pressed="false"><i class="dot dot-design" aria-hidden="true"></i>Design <span class="n">5</span></button>
+            <button type="button" data-cat="video" aria-pressed="false"><i class="dot dot-video" aria-hidden="true"></i>Vidéo &amp; son <span class="n">3</span></button>
+            <button type="button" data-cat="gestion" aria-pressed="false"><i class="dot dot-gestion" aria-hidden="true"></i>Gestion de projet <span class="n">1</span></button>
+          </div>
+          <label class="visually-hidden" for="skills-search">Rechercher une compétence</label>
+          <input class="skills-search" id="skills-search" type="search" placeholder="Rechercher…" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="table-scroll">
+          <table class="skills-table" id="skills-table">
+            <caption class="visually-hidden">Mes compétences, leur domaine et les projets où je les ai utilisées</caption>
+            <thead>
+              <tr>
+                <th scope="col">Compétence</th>
+                <th scope="col" class="col-domain">Domaine</th>
+                <th scope="col">Utilisée dans</th>
+              </tr>
+            </thead>
+            <!-- TODO : ajuste la liste, les explications et les projets (« Cours de BUT MMI » quand il n'y a pas de projet).
+                 Si Matchigo utilise aussi d'autres compétences (CSS, JavaScript, Git…), ajoute le lien <a href="#projet-01">Matchigo</a> sur leur ligne -->
+            <tbody>
+              <tr data-cat="dev">
+                <th scope="row"><span class="skill"><i class="dot dot-dev" aria-hidden="true"></i><span><b>HTML</b><small>la structure des pages web</small></span></span></th>
+                <td class="col-domain">Développement</td>
+                <td class="used"><a href="#projet-00">Ce portfolio</a></td>
+              </tr>
+              <tr data-cat="dev">
+                <th scope="row"><span class="skill"><i class="dot dot-dev" aria-hidden="true"></i><span><b>CSS</b><small>la mise en forme et les animations</small></span></span></th>
+                <td class="col-domain">Développement</td>
+                <td class="used"><a href="#projet-00">Ce portfolio</a></td>
+              </tr>
+              <tr data-cat="dev">
+                <th scope="row"><span class="skill"><i class="dot dot-dev" aria-hidden="true"></i><span><b>JavaScript</b><small>les interactions sur les pages</small></span></span></th>
+                <td class="col-domain">Développement</td>
+                <td class="used"><a href="#projet-00">Ce portfolio</a></td>
+              </tr>
+              <tr data-cat="dev">
+                <th scope="row"><span class="skill"><i class="dot dot-dev" aria-hidden="true"></i><span><b>TypeScript</b> <span class="pill">en apprentissage</span><small>du JavaScript plus rigoureux (programmation objet)</small></span></span></th>
+                <td class="col-domain">Développement</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="dev">
+                <th scope="row"><span class="skill"><i class="dot dot-dev" aria-hidden="true"></i><span><b>React</b><small>des sites interactifs, construits en composants</small></span></span></th>
+                <td class="col-domain">Développement</td>
+                <td class="used"><a href="#projet-01">Matchigo</a></td>
+              </tr>
+              <tr data-cat="dev">
+                <th scope="row"><span class="skill"><i class="dot dot-dev" aria-hidden="true"></i><span><b>PHP</b><small>le fonctionnement côté serveur</small></span></span></th>
+                <td class="col-domain">Développement</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="dev">
+                <th scope="row"><span class="skill"><i class="dot dot-dev" aria-hidden="true"></i><span><b>MySQL</b><small>les bases de données</small></span></span></th>
+                <td class="col-domain">Développement</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="dev">
+                <th scope="row"><span class="skill"><i class="dot dot-dev" aria-hidden="true"></i><span><b>Supabase</b><small>une base de données en ligne</small></span></span></th>
+                <td class="col-domain">Développement</td>
+                <td class="used"><a href="#projet-01">Matchigo</a></td>
+              </tr>
+              <tr data-cat="dev">
+                <th scope="row"><span class="skill"><i class="dot dot-dev" aria-hidden="true"></i><span><b>WordPress</b><small>des sites que l'on peut gérer sans coder</small></span></span></th>
+                <td class="col-domain">Développement</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="dev">
+                <th scope="row"><span class="skill"><i class="dot dot-dev" aria-hidden="true"></i><span><b>PrestaShop</b><small>la création de boutiques en ligne</small></span></span></th>
+                <td class="col-domain">Développement</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="dev">
+                <th scope="row"><span class="skill"><i class="dot dot-dev" aria-hidden="true"></i><span><b>Git / GitHub</b><small>l'historique du code et la mise en ligne</small></span></span></th>
+                <td class="col-domain">Développement</td>
+                <td class="used"><a href="#projet-00">Ce portfolio</a> <a href="#projet-01">Matchigo</a></td>
+              </tr>
+              <tr data-cat="design">
+                <th scope="row"><span class="skill"><i class="dot dot-design" aria-hidden="true"></i><span><b>Figma</b><small>les maquettes et les prototypes d'écrans</small></span></span></th>
+                <td class="col-domain">Design</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="design">
+                <th scope="row"><span class="skill"><i class="dot dot-design" aria-hidden="true"></i><span><b>Photoshop</b><small>la retouche photo</small></span></span></th>
+                <td class="col-domain">Design</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="design">
+                <th scope="row"><span class="skill"><i class="dot dot-design" aria-hidden="true"></i><span><b>Illustrator</b><small>l'illustration et les affiches</small></span></span></th>
+                <td class="col-domain">Design</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="design">
+                <th scope="row"><span class="skill"><i class="dot dot-design" aria-hidden="true"></i><span><b>InDesign</b><small>la mise en page de documents imprimés</small></span></span></th>
+                <td class="col-domain">Design</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="design">
+                <th scope="row"><span class="skill"><i class="dot dot-design" aria-hidden="true"></i><span><b>Canva</b><small>des visuels rapides pour la communication</small></span></span></th>
+                <td class="col-domain">Design</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="video">
+                <th scope="row"><span class="skill"><i class="dot dot-video" aria-hidden="true"></i><span><b>Premiere Pro</b><small>le montage vidéo</small></span></span></th>
+                <td class="col-domain">Vidéo &amp; son</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="video">
+                <th scope="row"><span class="skill"><i class="dot dot-video" aria-hidden="true"></i><span><b>After Effects</b><small>le motion design et les effets</small></span></span></th>
+                <td class="col-domain">Vidéo &amp; son</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="video">
+                <th scope="row"><span class="skill"><i class="dot dot-video" aria-hidden="true"></i><span><b>Audition</b><small>le son et le mixage</small></span></span></th>
+                <td class="col-domain">Vidéo &amp; son</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr data-cat="gestion">
+                <th scope="row"><span class="skill"><i class="dot dot-gestion" aria-hidden="true"></i><span><b>Notion</b><small>l'organisation des projets et des notes</small></span></span></th>
+                <td class="col-domain">Gestion de projet</td>
+                <td class="used"><span class="none">Cours de BUT MMI</span></td>
+              </tr>
+              <tr class="skills-empty" id="skills-empty" hidden>
+                <td colspan="3">Aucune compétence ne correspond à ta recherche.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="skills-foot">
+          <span id="skills-count">20 compétences</span>
+          <span>2 projets (d'autres arrivent)</span>
+          <span><span class="pill">en apprentissage</span> = je suis en train de l'apprendre</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CONSOLE — on peut vraiment taper des commandes
+         ===================================================== -->
+    <section id="console" class="section wrap" data-sel="section#console" data-crumb="div.repl">
+      <div class="section-head">
+        <p class="sec-tag"><span class="sel">section#console</span><span class="dims"></span></p>
+        <h2>Console</h2>
+        <p class="section-intro">Une question&nbsp;? Clique sur une suggestion, ou tape une commande (essaie <code>help()</code>).</p>
+      </div>
+
+      <div class="devtools repl reveal">
+        <div class="devtools-tabs" aria-hidden="true">
+          <span>Elements</span><span class="is-active">Console</span><span>Sources</span><span>Network</span>
+        </div>
+        <div class="repl-log" id="repl-log" role="log" aria-live="polite" aria-label="Sortie de la console">
+          <p class="repl-line muted">// Bienvenue dans ma console. Tape help() ou clique sur une suggestion.</p>
+        </div>
+        <form class="repl-form" id="repl-form" autocomplete="off">
+          <label for="repl-cmd" aria-label="Commande">&gt;</label>
+          <input id="repl-cmd" type="text" spellcheck="false" autocapitalize="off" placeholder="evan.stage">
+        </form>
+        <div class="repl-suggest" role="group" aria-label="Commandes suggérées">
+          <button type="button" data-cmd="help()">help()</button>
+          <button type="button" data-cmd="evan.stage">evan.stage</button>
+          <button type="button" data-cmd="evan.formation">evan.formation</button>
+          <button type="button" data-cmd="evan.projets">evan.projets</button>
+          <button type="button" data-cmd="evan.contact()">evan.contact()</button>
+          <button type="button" data-cmd="evan.cv()">evan.cv()</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer wrap" data-sel="footer#contact" data-crumb="a.mail">
+    <div>
+      <p class="footer-title">On travaille ensemble ?</p>
+      <p class="code-comment">&gt; evan.contact()</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:evan.harel2306@gmail.com" data-i="a.mail">evan.harel2306@gmail.com</a>
+      <a class="btn btn-secondary" href="https://www.linkedin.com/in/evan-harel-a94551359/" rel="noopener" data-i="a.linkedin">LinkedIn</a>
+      <a class="btn btn-secondary" href="cv.pdf" download data-i="a.cv">CV (PDF)</a>
+    </div>
+  </footer>
+
+  <!-- Barre façon DevTools : fil d'Ariane qui suit le scroll -->
+  <nav class="devbar" aria-label="Position dans la page">
+    <button type="button" class="inspect-toggle devbar-toggle" aria-pressed="true" aria-label="Mode inspecteur" title="Mode inspecteur">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4"/><path d="M12 12l8 3-3.5 1.5L15 20z"/></svg>
+    </button>
+    <ol class="crumbs" id="crumbs"><li><a href="#top">html</a></li><li><a href="#top">body</a></li></ol>
+    <span class="devbar-metrics" aria-hidden="true"><span id="m-vp"></span><span id="m-y"></span><span id="m-pc"></span></span>
+    <span class="devbar-progress" id="devbar-progress" aria-hidden="true"></span>
+  </nav>
+</body>
+</html>
