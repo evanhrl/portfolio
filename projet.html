@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ce portfolio — le projet expliqué · Evan Harel</title>
+  <meta name="description" content="Comment Evan Harel a pensé, dessiné et construit son portfolio : l'idée, la démarche, les choix de design et ce que fait le site.">
+  <meta name="theme-color" content="#F7F7F8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Active les animations JS et réapplique la couleur choisie à la pipette, avant l'affichage */
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      root.classList.add('js');
+      try {
+        var t = JSON.parse(localStorage.getItem('eh-accent') || 'null');
+        var ok = function (v) { return typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v); };
+        if (t && ok(t.accent) && ok(t.fonce) && ok(t.clair)) {
+          root.style.setProperty('--accent', t.accent);
+          root.style.setProperty('--accent-fonce', t.fonce);
+          root.style.setProperty('--accent-clair', t.clair);
+        }
+      } catch (e) { /* stockage indisponible */ }
+    })();
+  </script>
+  <script src="js/inspector.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+  <script src="js/case.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header wrap" id="top">
+    <a class="logo" href="index.html" aria-label="Evan Harel, accueil">&lt;<span>EH</span> /&gt;</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html#a-propos">&lt;à-propos&gt;</a>
+      <a href="index.html#projets">&lt;projets&gt;</a>
+      <a href="index.html#competences">&lt;compétences&gt;</a>
+      <a href="#contact">&lt;contact&gt;</a>
+      <button type="button" class="inspect-toggle" aria-pressed="true">Mode inspecteur : <span class="inspect-state">ON</span></button>
+    </nav>
+  </header>
+
+  <main id="main" class="case wrap">
+    <a class="back-link" href="index.html#projets">← Retour aux projets</a>
+
+    <!-- En-tête du projet -->
+    <section class="case-hero" id="projet" data-sel="section#projet" data-crumb="h1">
+      <p class="code-comment">&lt;!-- projet 00 · tu es dedans --&gt;</p>
+      <h1 data-i="h1">Ce portfolio</h1>
+      <p class="lead">Le site que tu es en train de visiter est aussi l'un de mes projets. Voici comment je l'ai pensé et construit, étape par étape.</p>
+      <dl class="facts facts-4">
+        <div data-i="div.fait"><dt>mon rôle</dt><dd>Idée, design et code</dd></div>
+        <div data-i="div.fait"><dt>année</dt><dd>2026 · BUT MMI 3e année</dd></div>
+        <div data-i="div.fait"><dt>outils</dt><dd>HTML, CSS, JavaScript</dd></div>
+        <div data-i="div.fait"><dt>en ligne</dt><dd>GitHub Pages</dd></div>
+      </dl>
+    </section>
+
+    <div class="case-layout">
+      <nav class="toc" aria-label="Sommaire du projet">
+        <p class="toc-title">Sommaire</p>
+        <ol>
+          <li><a href="#idee">L'idée</a></li>
+          <li><a href="#depart">Le point de départ</a></li>
+          <li><a href="#demarche">Ma démarche</a></li>
+          <li><a href="#design">Les choix de design</a></li>
+          <li><a href="#fonctions">Ce que fait le site</a></li>
+        </ol>
+      </nav>
+
+      <div class="case-content">
+
+        <!-- 01 · L'idée -->
+        <section class="case-section" id="idee" data-sel="section#idee">
+          <div class="section-head">
+            <p class="sec-tag"><span class="sel">01 · l'idée</span><span class="dims"></span></p>
+            <h2>L'idée</h2>
+          </div>
+          <p>Dans tous les navigateurs, un clic droit puis <strong>« Inspecter »</strong> ouvre un outil fait pour les développeurs. Il montre comment une page est construite&nbsp;: chaque bloc y est entouré, mesuré et coloré.</p>
+          <p>J'ai voulu que mon portfolio se visite de la même façon. Chaque partie du site reprend un morceau de cet outil, mais reste simple à utiliser, même sans rien connaître au code.</p>
+
+          <figure class="demo reveal">
+            <div class="demo-stage" aria-hidden="true">
+              <span class="demo-tag"><b>h1</b> | 420 × 96</span>
+              <div class="demo-margin"><div class="demo-border"><div class="demo-padding"><div class="demo-content">Evan Harel</div></div></div></div>
+            </div>
+            <figcaption>
+              <p class="demo-title">Comment l'outil montre un bloc&nbsp;:</p>
+              <ul class="legend">
+                <li><i style="background:var(--content)" aria-hidden="true"></i><span><b>Bleu</b> — le contenu (le texte, l'image)</span></li>
+                <li><i style="background:var(--padding)" aria-hidden="true"></i><span><b>Vert</b> — l'espace autour du contenu, à l'intérieur du bloc</span></li>
+                <li><i style="background:var(--border)" aria-hidden="true"></i><span><b>Jaune</b> — la bordure du bloc</span></li>
+                <li><i style="background:var(--margin)" aria-hidden="true"></i><span><b>Orange</b> — la marge, qui sépare le bloc des autres</span></li>
+              </ul>
+              <p class="demo-note">Ces quatre couleurs sont devenues celles de mon site.</p>
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 02 · Le point de départ -->
+        <section class="case-section" id="depart" data-sel="section#depart">
+          <div class="section-head">
+            <p class="sec-tag"><span class="sel">02 · le point de départ</span><span class="dims"></span></p>
+            <h2>Le point de départ</h2>
+          </div>
+          <p>J'avais déjà un portfolio, mais j'ai décidé de le refaire entièrement, sans repartir de l'ancien. Je me suis fixé quelques règles&nbsp;:</p>
+          <ul class="checklist reveal">
+            <li>Mettre en avant le développement web, puis la communication.</li>
+            <li>Une interaction dès l'arrivée sur le site, en lien avec le thème.</li>
+            <li>Des animations marquées et un monogramme&nbsp;: <strong>EH</strong>.</li>
+            <li>Un code simple&nbsp;: HTML, CSS et JavaScript, sans framework.</li>
+            <li>Un hébergement gratuit, sur GitHub Pages.</li>
+            <li>Un site compréhensible par tout le monde, pas seulement par des développeurs.</li>
+          </ul>
+        </section>
+
+        <!-- 03 · Ma démarche -->
+        <section class="case-section" id="demarche" data-sel="section#demarche">
+          <div class="section-head">
+            <p class="sec-tag"><span class="sel">03 · ma démarche</span><span class="dims"></span></p>
+            <h2>Ma démarche</h2>
+          </div>
+          <ol class="steps">
+            <li class="reveal">
+              <h3>Regarder ce qui existe</h3>
+              <p>J'ai parcouru les portfolios d'étudiants en MMI réunis sur le site portfoliommi.fr&nbsp;: 246 au total, j'en ai regardé une centaine. Beaucoup se ressemblent&nbsp;: fonds sombres, photos d'ordinateur, thèmes «&nbsp;code&nbsp;». Je voulais m'en démarquer.</p>
+            </li>
+            <li class="reveal">
+              <h3>Chercher une direction artistique</h3>
+              <p>J'ai testé plusieurs pistes avant de choisir&nbsp;:</p>
+              <ul class="da-list">
+                <li><span class="tag tag-bad">abandonnée</span><span><strong>Une version sombre</strong> — trop sombre.</span></li>
+                <li><span class="tag tag-mid">explorée</span><span><strong>Deux versions inspirées du Japon</strong> — une planche de manga, et une version épurée avec des tampons japonais.</span></li>
+                <li><span class="tag tag-good">retenue</span><span><strong>L'inspecteur d'éléments</strong> — l'idée que j'ai préférée&nbsp;: originale, et liée au développement web.</span></li>
+              </ul>
+              <div class="gallery">
+                <figure>
+                  <a class="shot-link" href="img/projet-portfolio/piste-manga.jpg" data-lightbox data-caption="Piste 1 — la planche de manga">
+                    <img src="img/projet-portfolio/piste-manga-apercu.jpg" alt="Piste 1 : une page d'accueil en planche de manga, avec des cases, une bulle et des onomatopées" width="960" height="600" loading="lazy">
+                  </a>
+                  <figcaption><b>Piste 1</b> · planche de manga</figcaption>
+                </figure>
+                <figure>
+                  <a class="shot-link" href="img/projet-portfolio/piste-japon.jpg" data-lightbox data-caption="Piste 2 — le Japon épuré">
+                    <img src="img/projet-portfolio/piste-japon-apercu.jpg" alt="Piste 2 : une page épurée couleur papier, avec un tampon rouge et des caractères japonais" width="960" height="600" loading="lazy">
+                  </a>
+                  <figcaption><b>Piste 2</b> · Japon épuré</figcaption>
+                </figure>
+                <figure>
+                  <a class="shot-link" href="img/projet-portfolio/piste-inspecteur.jpg" data-lightbox data-caption="Piste 3 — l'inspecteur d'éléments (retenue)">
+                    <img src="img/projet-portfolio/piste-inspecteur-apercu.jpg" alt="Piste 3 : la première version de l'inspecteur d'éléments, avec le nom encadré et le box model" width="960" height="600" loading="lazy">
+                  </a>
+                  <figcaption><b>Piste 3</b> · inspecteur d'éléments</figcaption>
+                </figure>
+              </div>
+              <p class="gallery-note">Clique sur une image pour la voir en entier.</p>
+            </li>
+            <li class="reveal">
+              <h3>Dessiner avant de coder</h3>
+              <p>J'ai d'abord réalisé une maquette cliquable du site, pour tester les idées avant d'écrire le code. Par exemple, au départ, le site s'ouvrait sur une question posée au visiteur&nbsp;; je l'ai retirée pour qu'on voie mon nom tout de suite.</p>
+              <figure class="shot-figure">
+                <a class="shot-link" href="img/projet-portfolio/maquette.jpg" data-lightbox data-caption="La maquette du site, avant le code">
+                  <img src="img/projet-portfolio/maquette-apercu.jpg" alt="La maquette de l'accueil : le nom Evan Harel encadré, avec le panneau Styles à côté" width="960" height="600" loading="lazy">
+                </a>
+                <figcaption>La maquette, avant le code · clique pour la voir en entier</figcaption>
+              </figure>
+            </li>
+            <li class="reveal">
+              <h3>Coder le site</h3>
+              <p>HTML pour le contenu, CSS pour le style et les animations, JavaScript pour les interactions. Chaque interaction a son propre petit fichier&nbsp;: c'est plus facile à lire et à corriger.</p>
+            </li>
+            <li class="reveal">
+              <h3>Améliorer, puis simplifier</h3>
+              <p>Une deuxième version a ajouté ma photo, la pipette, le défilement des projets et la console. Ensuite, j'ai réécrit certaines parties, comme les compétences, pour que tout le monde les comprenne.</p>
+            </li>
+            <li class="reveal">
+              <h3>Mettre en ligne</h3>
+              <p>Le site est hébergé sur GitHub Pages&nbsp;: quand j'envoie une modification sur GitHub, le site en ligne se met à jour tout seul.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- 04 · Les choix de design -->
+        <section class="case-section" id="design" data-sel="section#design">
+          <div class="section-head">
+            <p class="sec-tag"><span class="sel">04 · les choix de design</span><span class="dims"></span></p>
+            <h2>Les choix de design</h2>
+          </div>
+          <div class="design-grid">
+            <div class="design-card reveal" data-i="div.couleurs">
+              <h3>Les couleurs</h3>
+              <ul class="colors">
+                <li><i class="sw-quad" aria-hidden="true"></i><span><b>Orange, jaune, vert, bleu clair</b>les couleurs de l'outil «&nbsp;Inspecter&nbsp;»</span></li>
+                <li><i class="sw-accent" aria-hidden="true"></i><span><b>Bleu vif</b>la couleur principale, que les visiteurs peuvent changer avec la pipette</span></li>
+                <li><i style="background:#F7F7F8" aria-hidden="true"></i><span><b>Gris très clair</b>le fond&nbsp;: un site clair, pas sombre</span></li>
+                <li><i style="background:#1F1F24" aria-hidden="true"></i><span><b>Presque noir</b>le texte, pour bien le lire</span></li>
+              </ul>
+            </div>
+            <div class="design-card reveal" data-i="div.typographies">
+              <h3>Les typographies</h3>
+              <div class="type-row">
+                <span class="type-sample-inter">Inter</span>
+                <p>pour les titres et le texte&nbsp;: très lisible à l'écran.</p>
+              </div>
+              <div class="type-row">
+                <span class="type-sample-mono">JetBrains Mono</span>
+                <p>pour les petits détails façon code.</p>
+              </div>
+            </div>
+            <div class="design-card reveal" data-i="div.lisibilite">
+              <h3>La lisibilité</h3>
+              <p>Les couleurs sont vérifiées pour que le texte reste lisible, même quand un visiteur change la couleur du site. Le site se parcourt aussi au clavier. Et si l'ordinateur est réglé pour réduire les animations, le site les coupe.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 · Ce que fait le site -->
+        <section class="case-section" id="fonctions" data-sel="section#fonctions">
+          <div class="section-head">
+            <p class="sec-tag"><span class="sel">05 · ce que fait le site</span><span class="dims"></span></p>
+            <h2>Ce que fait le site</h2>
+          </div>
+          <div class="features">
+            <a class="feature reveal" href="index.html#accueil">
+              <span class="num">01</span>
+              <h3>Mon nom se met en forme</h3>
+              <p>À l'arrivée, mon nom apparaît brut, puis son style s'applique étape par étape. On peut cocher ou décocher chaque réglage.</p>
+              <span class="go">Voir →</span>
+            </a>
+            <a class="feature reveal" href="index.html#a-propos">
+              <span class="num">02</span>
+              <h3>La pipette</h3>
+              <p>On choisit une couleur dans ma photo&nbsp;: elle devient la couleur de tout le site.</p>
+              <span class="go">Voir →</span>
+            </a>
+            <a class="feature reveal" href="index.html#projets">
+              <span class="num">03</span>
+              <h3>Les projets défilent</h3>
+              <p>En descendant, les projets passent de droite à gauche, comme une pellicule.</p>
+              <span class="go">Voir →</span>
+            </a>
+            <a class="feature reveal" href="index.html#competences">
+              <span class="num">04</span>
+              <h3>Les compétences</h3>
+              <p>Un tableau qu'on peut filtrer&nbsp;; chaque compétence renvoie au projet où je l'ai utilisée.</p>
+              <span class="go">Voir →</span>
+            </a>
+            <a class="feature reveal" href="index.html#console">
+              <span class="num">05</span>
+              <h3>La console</h3>
+              <p>On peut me poser des questions en tapant de petites commandes, ou en cliquant sur des suggestions.</p>
+              <span class="go">Voir →</span>
+            </a>
+            <div class="feature reveal">
+              <span class="num">06</span>
+              <h3>Le mode inspecteur</h3>
+              <p>Au survol, certains éléments affichent leur étiquette, comme dans l'outil des développeurs. Le bouton en haut l'active ou le coupe.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="num">07</span>
+              <h3>La barre du bas</h3>
+              <p>Elle indique toujours dans quelle partie du site on se trouve, et jusqu'où on a descendu.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="num">08</span>
+              <h3>Sur téléphone aussi</h3>
+              <p>Sur un petit écran, tout se réorganise&nbsp;: les projets se font glisser au doigt et la pipette marche d'un simple appui.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="case-end">
+          <a class="btn btn-primary" href="https://github.com/evanhrl/portfolio" rel="noopener" data-i="a.github">Voir le code sur GitHub</a>
+          <a class="btn btn-secondary" href="index.html#projets" data-i="a.retour">← Retour aux projets</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contact" class="site-footer wrap" data-sel="footer#contact" data-crumb="a.mail">
+    <div>
+      <p class="footer-title">On travaille ensemble ?</p>
+      <p class="code-comment">&gt; evan.contact()</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:evan.harel2306@gmail.com" data-i="a.mail">evan.harel2306@gmail.com</a>
+      <a class="btn btn-secondary" href="https://www.linkedin.com/in/evan-harel-a94551359/" rel="noopener" data-i="a.linkedin">LinkedIn</a>
+      <a class="btn btn-secondary" href="cv.pdf" download data-i="a.cv">CV (PDF)</a>
+    </div>
+  </footer>
+
+  <!-- Agrandissement des captures -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <button type="button" class="lightbox-close" aria-label="Fermer l'image">×</button>
+    </div>
+    <div class="lightbox-body"><img id="lightbox-img" src="data:," alt=""></div>
+  </dialog>
+
+  <nav class="devbar" aria-label="Position dans la page">
+    <button type="button" class="inspect-toggle devbar-toggle" aria-pressed="true" aria-label="Mode inspecteur" title="Mode inspecteur">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4"/><path d="M12 12l8 3-3.5 1.5L15 20z"/></svg>
+    </button>
+    <ol class="crumbs" id="crumbs"><li><a href="#top">html</a></li><li><a href="#top">body</a></li></ol>
+    <span class="devbar-metrics" aria-hidden="true"><span id="m-vp"></span><span id="m-y"></span><span id="m-pc"></span></span>
+    <span class="devbar-progress" id="devbar-progress" aria-hidden="true"></span>
+  </nav>
+</body>
+</html>

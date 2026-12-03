@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matchigo — l'application du club FA Roumois · Evan Harel</title>
+  <meta name="description" content="Matchigo, l'application web créée par Evan Harel pour le club de foot FA Roumois : plateaux et tournois organisés automatiquement, équipes, joueurs et calendrier. React, Supabase, Render.">
+  <meta name="theme-color" content="#F7F7F8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Active les animations JS et réapplique la couleur choisie à la pipette, avant l'affichage */
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      root.classList.add('js');
+      try {
+        var t = JSON.parse(localStorage.getItem('eh-accent') || 'null');
+        var ok = function (v) { return typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v); };
+        if (t && ok(t.accent) && ok(t.fonce) && ok(t.clair)) {
+          root.style.setProperty('--accent', t.accent);
+          root.style.setProperty('--accent-fonce', t.fonce);
+          root.style.setProperty('--accent-clair', t.clair);
+        }
+      } catch (e) { /* stockage indisponible */ }
+    })();
+  </script>
+  <script src="js/inspector.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+  <script src="js/case.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header wrap" id="top">
+    <a class="logo" href="index.html" aria-label="Evan Harel, accueil">&lt;<span>EH</span> /&gt;</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html#a-propos">&lt;à-propos&gt;</a>
+      <a href="index.html#projets">&lt;projets&gt;</a>
+      <a href="index.html#competences">&lt;compétences&gt;</a>
+      <a href="#contact">&lt;contact&gt;</a>
+      <button type="button" class="inspect-toggle" aria-pressed="true">Mode inspecteur : <span class="inspect-state">ON</span></button>
+    </nav>
+  </header>
+
+  <main id="main" class="case wrap">
+    <a class="back-link" href="index.html#projets">← Retour aux projets</a>
+
+    <!-- En-tête du projet -->
+    <section class="case-hero" id="projet" data-sel="section#projet" data-crumb="h1">
+      <p class="code-comment">&lt;!-- projet 01 · en ligne · utilisé par le FAR --&gt;</p>
+      <h1 data-i="h1">Matchigo</h1>
+      <p class="lead">Une application web que j'ai codée pour aider le club de foot FA Roumois (FAR) à s'organiser&nbsp;: plateaux et tournois organisés automatiquement, équipes, joueurs et calendrier. Le club l'utilise.</p>
+      <dl class="facts">
+        <div data-i="div.fait"><dt>mon rôle</dt><dd>Conception et développement</dd></div>
+        <div data-i="div.fait"><dt>année</dt><dd>2026</dd></div>
+        <div data-i="div.fait"><dt>outils</dt><dd>React, Supabase, Render</dd></div>
+        <div data-i="div.fait"><dt>statut</dt><dd>En ligne, utilisé par le FAR</dd></div>
+      </dl>
+    </section>
+
+    <div class="case-layout">
+      <nav class="toc" aria-label="Sommaire du projet">
+        <p class="toc-title">Sommaire</p>
+        <ol>
+          <li><a href="#contexte">Le contexte</a></li>
+          <li><a href="#fonctions">Ce que fait l'application</a></li>
+          <li><a href="#algorithme">L'algorithme</a></li>
+          <li><a href="#construction">Comment je l'ai construite</a></li>
+          <li><a href="#images">En images</a></li>
+        </ol>
+      </nav>
+
+      <div class="case-content">
+
+        <!-- 01 · Le contexte -->
+        <section class="case-section" id="contexte" data-sel="section#contexte">
+          <div class="section-head">
+            <p class="sec-tag"><span class="sel">01 · le contexte</span><span class="dims"></span></p>
+            <h2>Le contexte</h2>
+          </div>
+          <p>Plusieurs personnes de mon entourage font partie du <strong>FA Roumois</strong>, un club de foot. Je les accompagne sur plusieurs projets du club, et j'ai remarqué qu'une bonne partie de l'organisation se faisait encore à la main.</p>
+          <p>J'ai donc décidé de coder une application pour les aider à s'organiser&nbsp;: c'est Matchigo. Aujourd'hui, le club l'utilise.</p>
+        </section>
+
+        <!-- 02 · Ce que fait l'application -->
+        <section class="case-section" id="fonctions" data-sel="section#fonctions">
+          <div class="section-head">
+            <p class="sec-tag"><span class="sel">02 · ce que fait l'application</span><span class="dims"></span></p>
+            <h2>Ce que fait l'application</h2>
+          </div>
+          <div class="features">
+            <div class="feature feature-key reveal">
+              <span class="num">01</span>
+              <h3>Plateaux et tournois organisés automatiquement</h3>
+              <p>Le club indique les équipes inscrites, le nombre de terrains et la durée des matchs&nbsp;: l'algorithme que j'ai créé prépare tout le programme, avec les matchs, les terrains et les horaires.</p>
+              <p class="feature-note">Un plateau, c'est une rencontre entre plusieurs équipes de jeunes joueurs, avec plusieurs petits matchs.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="num">02</span>
+              <h3>Comptes et clubs</h3>
+              <p>Chacun crée son compte, et un club se crée directement sur le site. Chaque membre du club a un rôle, comme gérant ou coach.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="num">03</span>
+              <h3>Les équipes et les joueurs</h3>
+              <p>Les joueurs sont rangés par catégorie (U9, U11…) et par équipe. À la fin de la saison, une équipe peut être archivée.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="num">04</span>
+              <h3>Le calendrier</h3>
+              <p>Entraînements, matchs, plateaux, tournois et événements du club, tous au même endroit. Un entraînement peut se répéter chaque semaine.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="num">05</span>
+              <h3>Les scores et les classements</h3>
+              <p>Pendant un tournoi, on touche un match pour noter son score. Le classement des poules se met à jour tout seul.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="num">06</span>
+              <h3>Un suivi pour les spectateurs</h3>
+              <p>Les parents scannent un QR code pour suivre le programme et les scores, sans créer de compte. Aucune information sur les joueurs n'est visible.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="num">07</span>
+              <h3>Des rappels pour les coachs</h3>
+              <p>Une fois le programme publié, les coachs des équipes inscrites reçoivent un rappel une semaine avant, puis la veille.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="num">08</span>
+              <h3>Comme une vraie application</h3>
+              <p>Matchigo s'ajoute à l'écran d'accueil du téléphone et s'ouvre en plein écran, sans passer par un store.</p>
+            </div>
+            <div class="feature reveal">
+              <span class="num">09</span>
+              <h3>Une page d'administration</h3>
+              <p>Elle permet de gérer tout le site. Elle est réservée à l'administrateur&nbsp;: les autres utilisateurs n'y ont pas accès.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 · L'algorithme -->
+        <section class="case-section" id="algorithme" data-sel="section#algorithme">
+          <div class="section-head">
+            <p class="sec-tag"><span class="sel">03 · l'algorithme</span><span class="dims"></span></p>
+            <h2>L'algorithme</h2>
+          </div>
+          <p>C'est le cœur du projet. Organiser un plateau à la main, c'est un vrai casse-tête&nbsp;: qui joue contre qui, sur quel terrain, à quelle heure, sans oublier personne. Sur Matchigo, c'est l'algorithme que j'ai créé qui s'en charge.</p>
+
+          <h3 class="case-sub">Pour un plateau</h3>
+          <p>Le club choisit le nombre de terrains, le nombre de rotations et la durée des matchs. Une rotation, c'est un match sur chaque terrain en même temps. L'algorithme crée alors tout le programme, en respectant ces règles&nbsp;:</p>
+          <ul class="checklist reveal">
+            <li>Deux équipes d'un même club ne se rencontrent jamais.</li>
+            <li>Toutes les équipes jouent le même nombre de matchs.</li>
+            <li>Les équipes qui ne jouent pas vont sur un terrain de jeux, si possible avec une autre équipe de leur club.</li>
+            <li>Si les réglages ne permettent pas à tout le monde de se rencontrer, l'application l'explique et indique combien de rotations il faudrait.</li>
+          </ul>
+          <div class="phone-duo reveal">
+            <figure class="phone-shot">
+              <a class="shot-link" href="img/matchigo/plateau-programme.jpg" data-lightbox="phone" data-caption="Le programme d'un plateau, créé par l'algorithme">
+                <img src="img/matchigo/plateau-programme-apercu.jpg" alt="Le programme d'un plateau : à chaque rotation, deux matchs sur deux terrains, et deux équipes sur le terrain de jeux" width="600" height="896" loading="lazy">
+              </a>
+              <figcaption><b>Le programme</b> matchs, terrains et horaires</figcaption>
+            </figure>
+            <figure class="phone-shot">
+              <a class="shot-link" href="img/matchigo/plateau-explications.jpg" data-lightbox="phone" data-caption="L'application explique ses choix">
+                <img src="img/matchigo/plateau-explications-apercu.jpg" alt="Deux messages de l'application : pour que toutes les équipes jouent 3 matchs, un terrain reste libre à la rotation 2 ; il faut au moins 8 rotations pour que tout le monde se rencontre" width="600" height="896" loading="lazy">
+              </a>
+              <figcaption><b>Les explications</b> l'application dit pourquoi</figcaption>
+            </figure>
+          </div>
+
+          <h3 class="case-sub">Pour un tournoi</h3>
+          <p>L'algorithme propose des poules en séparant les équipes d'un même club, puis prépare les matchs de poule et la phase finale. Pendant le tournoi, le classement se calcule tout seul&nbsp;: par exemple 3 points pour une victoire, 1 pour un nul et 0 pour une défaite. En cas d'égalité, il regarde la différence de buts, puis les buts marqués, puis le match entre les deux équipes. Les qualifiés sont ensuite placés automatiquement dans la phase finale.</p>
+          <div class="phone-duo reveal">
+            <figure class="phone-shot">
+              <a class="shot-link" href="img/matchigo/tournoi-classement.jpg" data-lightbox="phone" data-caption="Le classement d'une poule, calculé automatiquement">
+                <img src="img/matchigo/tournoi-classement-apercu.jpg" alt="Le classement de la poule A : quatre équipes avec leurs matchs joués, leur différence de buts et leurs points ; les deux premières sont qualifiées" width="600" height="896" loading="lazy">
+              </a>
+              <figcaption><b>Le classement</b> calculé tout seul</figcaption>
+            </figure>
+            <figure class="phone-shot">
+              <a class="shot-link" href="img/matchigo/tournoi-phase-finale.jpg" data-lightbox="phone" data-caption="Les qualifiés sont placés automatiquement en demi-finale">
+                <img src="img/matchigo/tournoi-phase-finale-apercu.jpg" alt="La phase finale : deux demi-finales avec les équipes qualifiées, puis la finale entre les vainqueurs" width="600" height="896" loading="lazy">
+              </a>
+              <figcaption><b>La phase finale</b> remplie automatiquement</figcaption>
+            </figure>
+          </div>
+
+          <p>Rien n'est figé&nbsp;: avant de publier le programme, on peut toucher un match pour changer son terrain ou son horaire. Le programme peut aussi être imprimé en PDF.</p>
+        </section>
+
+        <!-- 04 · Comment je l'ai construite -->
+        <section class="case-section" id="construction" data-sel="section#construction">
+          <div class="section-head">
+            <p class="sec-tag"><span class="sel">04 · comment je l'ai construite</span><span class="dims"></span></p>
+            <h2>Comment je l'ai construite</h2>
+          </div>
+          <p>Matchigo repose sur quatre outils, chacun avec son rôle&nbsp;:</p>
+          <div class="stack reveal">
+            <div class="stack-item" data-i="div.react"><i class="dot dot-dev" aria-hidden="true"></i><div><b>React</b><span>l'application elle-même&nbsp;: les pages, les boutons, tout ce que l'on voit et utilise</span></div></div>
+            <div class="stack-item" data-i="div.supabase"><i class="dot dot-gestion" aria-hidden="true"></i><div><b>Supabase</b><span>la base de données, où sont rangés les comptes, les clubs, les joueurs et les plateaux</span></div></div>
+            <div class="stack-item" data-i="div.github"><i class="dot dot-video" aria-hidden="true"></i><div><b>GitHub</b><span>le code du projet et son historique</span></div></div>
+            <div class="stack-item" data-i="div.render"><i class="dot dot-design" aria-hidden="true"></i><div><b>Render</b><span>la mise en ligne&nbsp;: c'est lui qui rend le site accessible à tous</span></div></div>
+          </div>
+          <p>Avec React, l'application se découpe en petits blocs réutilisables, appelés composants&nbsp;: un bloc se construit une seule fois, puis sert partout où on en a besoin.</p>
+          <p>J'ai aussi fait attention à la <strong>sécurité</strong> et aux données, d'autant plus que beaucoup de joueurs sont des enfants&nbsp;:</p>
+          <ul class="checklist reveal">
+            <li>La page d'administration n'est accessible qu'à l'administrateur.</li>
+            <li>Seules les informations utiles à l'organisation sportive sont enregistrées.</li>
+            <li>Les liens de suivi pour les spectateurs ne montrent rien sur les joueurs. Ils s'arrêtent 7 jours après l'événement et peuvent être coupés à tout moment.</li>
+            <li>Le site refuse de s'afficher à l'intérieur d'un autre site&nbsp;: une protection contre les pièges qui détournent les clics.</li>
+          </ul>
+        </section>
+
+        <!-- 05 · En images -->
+        <section class="case-section" id="images" data-sel="section#images">
+          <div class="section-head">
+            <p class="sec-tag"><span class="sel">05 · en images</span><span class="dims"></span></p>
+            <h2>En images</h2>
+          </div>
+          <p>Les captures viennent de l'application en ligne, vue sur téléphone. Je les ai faites avec un club de test&nbsp;: les clubs et les joueurs sont inventés, pour ne montrer aucune donnée réelle du FAR.</p>
+          <p class="device-bar" aria-hidden="true"><span class="device-dot"></span>Vue téléphone<span class="device-dims">430 × 642</span></p>
+          <div class="gallery gallery-phones reveal">
+            <figure class="phone-shot">
+              <a class="shot-link" href="img/matchigo/accueil.jpg" data-lightbox="phone" data-caption="L'accueil : le prochain événement du club">
+                <img src="img/matchigo/accueil-apercu.jpg" alt="L'accueil de Matchigo : le prochain événement du club, un plateau U9, avec sa date, son lieu, le nombre d'équipes, de terrains et de matchs" width="600" height="896" loading="lazy">
+              </a>
+              <figcaption><b>L'accueil</b> le prochain événement</figcaption>
+            </figure>
+            <figure class="phone-shot">
+              <a class="shot-link" href="img/matchigo/calendrier.jpg" data-lightbox="phone" data-caption="Le calendrier du club">
+                <img src="img/matchigo/calendrier-apercu.jpg" alt="Le calendrier du mois de décembre, avec un point sous chaque jour prévu, et le détail d'un mercredi : un entraînement et un goûter de Noël" width="600" height="896" loading="lazy">
+              </a>
+              <figcaption><b>Le calendrier</b> tout le club</figcaption>
+            </figure>
+            <figure class="phone-shot">
+              <a class="shot-link" href="img/matchigo/mon-club.jpg" data-lightbox="phone" data-caption="La page du club">
+                <img src="img/matchigo/mon-club-apercu.jpg" alt="La page du club : son nom, son adresse, et le nombre d'équipes, de joueurs, de coachs et d'adversaires" width="600" height="896" loading="lazy">
+              </a>
+              <figcaption><b>Le club</b> équipes et joueurs</figcaption>
+            </figure>
+            <figure class="phone-shot">
+              <a class="shot-link" href="img/matchigo/equipe-u9a.jpg" data-lightbox="phone" data-caption="Une équipe et ses joueurs">
+                <img src="img/matchigo/equipe-u9a-apercu.jpg" alt="L'équipe U9 A et la liste de ses joueurs, avec leur âge" width="600" height="896" loading="lazy">
+              </a>
+              <figcaption><b>Une équipe</b> ses joueurs</figcaption>
+            </figure>
+            <figure class="phone-shot">
+              <a class="shot-link" href="img/matchigo/tournoi-saisie-score.jpg" data-lightbox="phone" data-caption="La saisie d'un score pendant le tournoi">
+                <img src="img/matchigo/tournoi-saisie-score-apercu.jpg" alt="La saisie d'un score : des boutons plus et moins sous chaque équipe, puis Enregistrer" width="600" height="896" loading="lazy">
+              </a>
+              <figcaption><b>Un score</b> noté en quelques touches</figcaption>
+            </figure>
+            <figure class="phone-shot">
+              <a class="shot-link" href="img/matchigo/plateau-qr-spectateurs.jpg" data-lightbox="phone" data-caption="Le QR code à partager aux spectateurs">
+                <img src="img/matchigo/plateau-qr-spectateurs-apercu.jpg" alt="Le partage aux spectateurs : un QR code à scanner pour suivre le programme et les scores, sans compte" width="600" height="896" loading="lazy">
+              </a>
+              <figcaption><b>Le QR code</b> pour les spectateurs</figcaption>
+            </figure>
+            <figure class="phone-shot">
+              <a class="shot-link" href="img/matchigo/live-tournoi.jpg" data-lightbox="phone" data-caption="Le suivi en direct, vu par un spectateur">
+                <img src="img/matchigo/live-tournoi-apercu.jpg" alt="Le suivi en direct d'un tournoi, vu par un spectateur : les matchs, les terrains et les scores" width="600" height="896" loading="lazy">
+              </a>
+              <figcaption><b>Le suivi en direct</b> sans compte</figcaption>
+            </figure>
+          </div>
+          <p class="gallery-note">Clique sur une capture pour la voir en grand.</p>
+        </section>
+
+        <div class="case-end">
+          <a class="btn btn-primary" href="https://matchigo-web.onrender.com" rel="noopener" data-i="a.site">Voir le site</a>
+          <a class="btn btn-secondary" href="index.html#projets" data-i="a.retour">← Retour aux projets</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contact" class="site-footer wrap" data-sel="footer#contact" data-crumb="a.mail">
+    <div>
+      <p class="footer-title">On travaille ensemble ?</p>
+      <p class="code-comment">&gt; evan.contact()</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:evan.harel2306@gmail.com" data-i="a.mail">evan.harel2306@gmail.com</a>
+      <a class="btn btn-secondary" href="https://www.linkedin.com/in/evan-harel-a94551359/" rel="noopener" data-i="a.linkedin">LinkedIn</a>
+      <a class="btn btn-secondary" href="cv.pdf" download data-i="a.cv">CV (PDF)</a>
+    </div>
+  </footer>
+
+  <!-- Agrandissement des captures -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <button type="button" class="lightbox-close" aria-label="Fermer l'image">×</button>
+    </div>
+    <div class="lightbox-body"><img id="lightbox-img" src="data:," alt=""></div>
+  </dialog>
+
+  <nav class="devbar" aria-label="Position dans la page">
+    <button type="button" class="inspect-toggle devbar-toggle" aria-pressed="true" aria-label="Mode inspecteur" title="Mode inspecteur">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4"/><path d="M12 12l8 3-3.5 1.5L15 20z"/></svg>
+    </button>
+    <ol class="crumbs" id="crumbs"><li><a href="#top">html</a></li><li><a href="#top">body</a></li></ol>
+    <span class="devbar-metrics" aria-hidden="true"><span id="m-vp"></span><span id="m-y"></span><span id="m-pc"></span></span>
+    <span class="devbar-progress" id="devbar-progress" aria-hidden="true"></span>
+  </nav>
+</body>
+</html>
